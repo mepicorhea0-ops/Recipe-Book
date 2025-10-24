@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Recipe Book</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffe6f2;
+      transition: background-color 0.5s;
+    }
+
+    /* LOGIN & SIGNUP PAGE */
+    .login-box, .signup-box {
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 320px;
+      display: none;
+    }
+
+    .login-box.active, .signup-box.active {
+      display: block;
+    }
+
+    h2 {
+      color: #e75480;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 95%;
+      padding: 10px;
+      background-color: #e75480;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #d94a74;
+    }
+
+    .link {
+      margin-top: 10px;
+      color: #e75480;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+
+    /* LANDING PAGE */
+    .landing {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #ffb6c1;
+      color: white;
+      text-align: center;
+    }
+
+    .landing h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .landing p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background-color: white;
+      color: #e75480;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #ffe6ef;
+    }
+
+    /* RECIPE PAGE */
+    .recipe-page {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://img.freepik.com/premium-photo/baking-ingredients-pink-background-top-view-mockup_875825-94198.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    header {
+      background-color: #e6c2c2;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .recipe {
+      background: rgba(255, 212, 212, 0.9);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 350px;
+      box-sizing: border-box;
+      flex: 1 1 300px;
+    }
+
+    .recipe h2 {
+      color: #111111;
+    }
+
+    ol, ul {
+      margin-left: 20px;
+    }
+
+    footer {
+      text-align: center;
+      background: rgba(255, 206, 206, 0.9);
+      color: rgba(15, 15, 15, 0.801);
+      padding: 10px;
+      margin-top: 20px;
+    }
+
+    /* 🟣 Logout Box Style */
+    .logout-box {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border: 2px solid #e75480;
+      border-radius: 10px;
+      padding: 5px 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .logout-btn {
+      background: none;
+      color: #e75480;
+      border: none;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      color: white;
+      background-color: #e75480;
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div class="login-box active" id="loginPage">
+    <h2>🍰 My Recipe Book</h2>
+    <p>Login to continue</p>
+    <form id="loginForm">
+      <input type="text" id="loginUsername" placeholder="Username" required><br>
+      <input type="password" id="loginPassword" placeholder="Password" required><br>
+      <button type="submit">Login</button>
+    </form>
+    <div class="link" onclick="showSignup()">Create an account</div>
+  </div>
+
+  <!-- SIGN UP PAGE -->
+  <div class="signup-box" id="signupPage">
+    <h2>✨ Create Account</h2>
+    <form id="signupForm">
+      <input type="text" id="signupUsername" placeholder="Username" required><br>
+      <input type="password" id="signupPassword" placeholder="Password" required><br>
+      <button type="submit">Sign Up</button>
+    </form>
+    <div class="link" onclick="showLogin()">Back to Login</div>
+  </div>
+
+  <!-- LANDING PAGE -->
+  <div class="landing" id="landingPage">
+    <h1>Welcome 💗</h1>
+    <p>Your guide to delicious homemade recipes!</p>
+    <button class="btn" onclick="showRecipePage()">🍳 Go to Recipe Menu</button>
+  </div>
+
+  <!-- RECIPE PAGE -->
+  <div class="recipe-page" id="recipePage">
+    <div class="logout-box">
+      <button class="logout-btn" onclick="logout()"> Logout</button>
+    </div>
+
+    <header>
+      <h1>📖 My Recipe Book</h1>
+      <p>Delicious recipes made simple!</p>
+    </header>
+
+    <div class="container">
+      <div class="recipe">
+        <h2>🍫 Chocolate Cake</h2>
+        <ul>
+          <li>1 cup flour</li>
+          <li>1/2 cup sugar</li>
+          <li>2 eggs</li>
+          <li>1/2 cup cocoa powder</li>
+          <li>1/2 cup milk</li>
+          <li>1 tsp baking powder</li>
+        </ul>
+        <h3>Instructions:</h3>
+        <ol>
+          <li>Preheat oven to 180°C (350°F).</li>
+          <li>Mix dry ingredients.</li>
+          <li>Add eggs and milk, stir well.</li>
+          <li>Bake for 30–35 minutes.</li>
+          <li>Let it cool and enjoy!</li>
+        </ol>
+      </div>
+
+      <div class="recipe">
+        <h2>🍝 Creamy Pasta</h2>
+        <ul>
+          <li>200g pasta</li>
+          <li>1 cup cream</li>
+          <li>1 tbsp butter</li>
+          <li>1/2 cup cheese</li>
+          <li>Salt & pepper to taste</li>
+        </ul>
+        <h3>Instructions:</h3>
+        <ol>
+          <li>Boil pasta until soft.</li>
+          <li>Melt butter, add cream & cheese.</li>
+          <li>Mix pasta into the sauce.</li>
+          <li>Season with salt & pepper.</li>
+          <li>Serve hot!</li>
+        </ol>
+      </div>
+
+      <div class="recipe">
+        <h2>🥗 Fresh Salad</h2>
+        <ul>
+          <li>1 cucumber</li>
+          <li>2 tomatoes</li>
+          <li>1 onion</li>
+          <li>Lettuce leaves</li>
+          <li>1 tbsp olive oil</li>
+          <li>Salt & pepper</li>
+        </ul>
+        <h3>Instructions:</h3>
+        <ol>
+          <li>Chop all vegetables.</li>
+          <li>Mix in a bowl with olive oil.</li>
+          <li>Add salt & pepper to taste.</li>
+          <li>Toss well and serve fresh!</li>
+        </ol>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 My Recipe Book | Made with ❤️</p>
+    </footer>
+  </div>
+
+  <script>
+    const loginPage = document.getElementById("loginPage");
+    const signupPage = document.getElementById("signupPage");
+    const landingPage = document.getElementById("landingPage");
+    const recipePage = document.getElementById("recipePage");
+
+    function showSignup() {
+      loginPage.classList.remove("active");
+      signupPage.classList.add("active");
+    }
+
+    function showLogin() {
+      signupPage.classList.remove("active");
+      loginPage.classList.add("active");
+    }
+
+    document.getElementById("signupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("signupUsername").value;
+      const pass = document.getElementById("signupPassword").value;
+
+      if (localStorage.getItem(user)) {
+        alert("Username already exists!");
+      } else {
+        localStorage.setItem(user, pass);
+        alert("Account created! You can log in now.");
+        showLogin();
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value;
+      const password = document.getElementById("loginPassword").value;
+      const storedPass = localStorage.getItem(username);
+
+      if ((username === "user" && password === "1234") || (storedPass && storedPass === password)) {
+        loginPage.style.display = "none";
+        landingPage.style.display = "flex";
+        document.body.style.backgroundColor = "#ffb6c1";
+      } else {
+        alert("Invalid username or password!");
+      }
+    });
+
+    function showRecipePage() {
+      landingPage.style.display = "none";
+      recipePage.style.display = "flex";
+    }
+
+    function logout() {
+      recipePage.style.display = "none";
+      landingPage.style.display = "none";
+      signupPage.style.display = "none";
+      loginPage.style.display = "block";
+      loginPage.classList.add("active");
+      document.body.style.backgroundColor = "#ffe6f2";
+    }
+  </script>
+</body>
+</html>
